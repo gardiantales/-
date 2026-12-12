@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: arena-draw
+    buildCommand: mkdir -p public && cp index.html public/index.html
+    staticPublishPath: ./public
