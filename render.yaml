@@ -1,6 +1,11 @@
 services:
   - type: web
-    runtime: static
-    name: arena-draw
-    buildCommand: mkdir -p public && cp index.html public/index.html
-    staticPublishPath: ./public
+    runtime: node
+    name: arena-draw-online
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST_PASSWORD
+        sync: false
